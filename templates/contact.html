@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Contact & Candidature — CLCF Paris{% endblock %}
+{% block meta_desc %}Contactez le CLCF pour candidater, obtenir une brochure ou prendre RDV. École de cinéma à Paris depuis 1963.{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="section__eyebrow" style="color:rgba(255,255,255,0.5);">Contact & Candidature</span>
+    <h1>Parlons de votre projet.</h1>
+    <p>Candidature, questions sur l'admission, financement, visite du campus — notre équipe vous répond sous 24h.</p>
+  </div>
+</section>
+
+<!-- FORMULAIRE -->
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- FORM -->
+      <div class="contact-form">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for cat, msg in messages %}
+            {% if cat == 'error' %}
+              <div class="flash-error">
+                {% for err in msg.split('|') %}<div>{{ err }}</div>{% endfor %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endwith %}
+
+        <!-- Indicateur d'étapes -->
+        <div class="form-progress">
+          <div class="form-step-indicator active" id="step-ind-1">1 · Votre profil</div>
+          <div class="form-step-indicator" id="step-ind-2">2 · Votre projet</div>
+          <div class="form-step-indicator" id="step-ind-3">3 · Votre message</div>
+        </div>
+
+        <form method="POST" action="{{ url_for('contact') }}" id="contactForm" novalidate>
+
+          <!-- ÉTAPE 1 : Profil -->
+          <div class="form-section active" id="step-1">
+            <div class="form-section__title">Parlez-nous de vous</div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nom">Nom complet <span class="required">*</span></label>
+                <input type="text" id="nom" name="nom" class="form-input"
+                       value="{{ form_data.get('nom', '') }}"
+                       placeholder="Prénom Nom" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" class="form-input"
+                       value="{{ form_data.get('email', '') }}"
+                       placeholder="votre@email.com" autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="telephone">Téléphone</label>
+                <input type="tel" id="telephone" name="telephone" class="form-input"
+                       value="{{ form_data.get('telephone', '') }}"
+                       placeholder="+33 6 12 34 56 78" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label for="niveau_etudes">Niveau d'études actuel</label>
+                <select id="niveau_etudes" name="niveau_etudes" class="form-select">
+                  <option value="">Sélectionner</option>
+                  <option value="bac" {% if form_data.get('niveau_etudes') == 'bac' %}selected{% endif %}>Baccalauréat</option>
+                  <option value="bac1" {% if form_data.get('niveau_etudes') == 'bac1' %}selected{% endif %}>Bac+1</option>
+                  <option value="bac2" {% if form_data.get('niveau_etudes') == 'bac2' %}selected{% endif %}>Bac+2</option>
+                  <option value="bac3" {% if form_data.get('niveau_etudes') == 'bac3' %}selected{% endif %}>Bac+3</option>
+                  <option value="bac4plus" {% if form_data.get('niveau_etudes') == 'bac4plus' %}selected{% endif %}>Bac+4 ou plus</option>
+                  <option value="pro" {% if form_data.get('niveau_etudes') == 'pro' %}selected{% endif %}>Professionnel en activité</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-nav">
+              <span></span>
+              <button type="button" class="btn btn--primary" onclick="goToStep(2)">Étape suivante →</button>
+            </div>
+          </div>
+
+          <!-- ÉTAPE 2 : Projet -->
+          <div class="form-section" id="step-2">
+            <div class="form-section__title">Votre projet de formation</div>
+
+            <div class="form-group">
+              <label for="formation">Formation souhaitée <span class="required">*</span></label>
+              <select id="formation" name="formation" class="form-select" required>
+                <option value="">Choisissez une formation</option>
+                {% for f in formations %}
+                <option value="{{ f.slug }}"
+                  {% if form_data.get('formation') == f.slug or request.args.get('formation') == f.slug %}selected{% endif %}>
+                  {{ f.titre }} — {{ f.niveau }}
+                </option>
+                {% endfor %}
+                <option value="non-defini" {% if form_data.get('formation') == 'non-defini' %}selected{% endif %}>Je ne sais pas encore</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Session souhaitée</label>
+              <div class="form-checkbox-group">
+                <label class="form-checkbox">
+                  <input type="radio" name="session_souhaitee" value="sept2026"
+                    {% if form_data.get('session_souhaitee', 'sept2026') == 'sept2026' %}checked{% endif %}>
+                  Rentrée Septembre 2026
+                </label>
+                <label class="form-checkbox">
+                  <input type="radio" name="session_souhaitee" value="jan2027"
+                    {% if form_data.get('session_souhaitee') == 'jan2027' %}checked{% endif %}>
+                  Rentrée Janvier 2027
+                </label>
+                <label class="form-checkbox">
+                  <input type="radio" name="session_souhaitee" value="info"
+                    {% if form_data.get('session_souhaitee') == 'info' %}checked{% endif %}>
+                  Je veux d'abord des informations
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Vous souhaitez</label>
+              <div class="form-checkbox-group">
+                <label class="form-checkbox">
+                  <input type="checkbox" name="objectif" value="candidature"> Déposer un dossier de candidature
+                </label>
+                <label class="form-checkbox">
+                  <input type="checkbox" name="objectif" value="rdv"> Prendre RDV avec un conseiller pédagogique
+                </label>
+                <label class="form-checkbox">
+                  <input type="checkbox" name="objectif" value="brochure"> Recevoir la brochure complète
+                </label>
+                <label class="form-checkbox">
+                  <input type="checkbox" name="objectif" value="portes_ouvertes"> M'inscrire aux portes ouvertes
+                </label>
+              </div>
+            </div>
+
+            <div class="form-nav">
+              <button type="button" class="btn btn--outline-rouge" onclick="goToStep(1)">← Retour</button>
+              <button type="button" class="btn btn--primary" onclick="goToStep(3)">Étape suivante →</button>
+            </div>
+          </div>
+
+          <!-- ÉTAPE 3 : Message -->
+          <div class="form-section" id="step-3">
+            <div class="form-section__title">Votre message</div>
+
+            <div class="form-group">
+              <label for="message">Décrivez votre projet ou votre question</label>
+              <textarea id="message" name="message" class="form-textarea"
+                        placeholder="Parlez-nous de votre parcours, vos projets, vos questions sur l'admission ou le financement...">{{ form_data.get('message', '') }}</textarea>
+              <div class="form-hint">Nous lisons chaque message avec attention. Pas de question idiote.</div>
+            </div>
+
+            <div class="form-group">
+              <label>Comment avez-vous connu le CLCF ?</label>
+              <select name="source" class="form-select">
+                <option value="">Sélectionner (optionnel)</option>
+                <option value="google">Recherche Google</option>
+                <option value="instagram">Instagram</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="salon">Salon étudiant</option>
+                <option value="bouche_oreille">Bouche à oreille</option>
+                <option value="ancien">Conseil d'un ancien étudiant</option>
+                <option value="presse">Article de presse</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-checkbox" style="font-size:0.875rem;color:var(--gris-texte);">
+                <input type="checkbox" name="rgpd" value="1" required>
+                J'accepte que le CLCF conserve mes informations pour traiter ma demande, conformément à sa politique de confidentialité. <span class="required">*</span>
+              </label>
+            </div>
+
+            <div class="form-nav">
+              <button type="button" class="btn btn--outline-rouge" onclick="goToStep(2)">← Retour</button>
+              <button type="submit" class="btn btn--primary btn--lg">Envoyer ma demande →</button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="contact-sidebar">
+        <div class="contact-info-card">
+          <h3>Nous contacter directement</h3>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">@</div>
+            <div class="contact-info-text">
+              <strong>Email</strong>
+              <span>admission@clcf.com</span>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">☎</div>
+            <div class="contact-info-text">
+              <strong>Téléphone</strong>
+              <span>01 59 13 32 86</span>
+              <span style="display:block;font-size:0.78rem;color:var(--gris-texte);margin-top:2px;">Lun–Ven 9h–18h</span>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">⌖</div>
+            <div class="contact-info-text">
+              <strong>Campus</strong>
+              <span>20 rue de Bellevue<br>75019 Paris</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-urgency">
+          <h4>Prochaines Portes Ouvertes</h4>
+          <p>Visitez le campus, rencontrez les formateurs et découvrez nos plateaux.</p>
+          <div style="font-size:1rem;font-weight:700;margin-bottom:16px;">11 avril 2026 · 10h–17h</div>
+          <a href="#" class="btn btn--outline" style="width:100%;text-align:center;display:block;">Je m'inscris</a>
+        </div>
+
+        <div style="margin-top:20px;padding:24px;border:1px solid var(--gris-clair);border-radius:2px;">
+          <h4 style="margin-bottom:12px;font-size:0.95rem;">Réponse garantie sous 24h</h4>
+          <p style="font-size:0.875rem;color:var(--gris-texte);line-height:1.6;">Notre équipe pédagogique prend le temps de répondre personnellement à chaque demande. Pas de réponse automatique.</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

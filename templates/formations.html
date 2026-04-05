@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Formations — CLCF · Bachelors & Mastères Cinéma Paris{% endblock %}
+{% block meta_desc %}Bachelors Bac+3 et Mastères Bac+5 en cinéma et fiction à Paris. Réalisation, Scénario, Montage, Scripte, Production, IA. Titres RNCP certifiés État.{% endblock %}
+
+{% block content %}
+
+<!-- HERO PAGE -->
+<section class="page-hero">
+  <div class="container">
+    <span class="section__eyebrow" style="color:rgba(255,255,255,0.5);">Nos formations</span>
+    <h1>Choisissez votre métier.<br>On vous y prépare vraiment.</h1>
+    <p>Bachelors 3 ans et Mastères Bac+5, tous dispensés par des professionnels en activité. Sur le plateau. Pas dans les livres.</p>
+  </div>
+</section>
+
+<!-- FILTRES -->
+<div class="filtres">
+  <div class="filtres__inner">
+    <span style="font-size:0.8rem;font-weight:700;color:var(--gris-texte);text-transform:uppercase;letter-spacing:1px;margin-right:8px;">Filtrer :</span>
+    <a href="{{ url_for('formations') }}" class="filtre-btn {% if niveau_actif == 'tous' %}actif{% endif %}">Toutes</a>
+    <a href="{{ url_for('formations', niveau='Bac+3') }}" class="filtre-btn {% if niveau_actif == 'Bac+3' %}actif{% endif %}">Bachelor Bac+3</a>
+    <a href="{{ url_for('formations', niveau='Bac+5') }}" class="filtre-btn {% if niveau_actif == 'Bac+5' %}actif{% endif %}">Mastère Bac+5</a>
+  </div>
+</div>
+
+<!-- GRILLE FORMATIONS -->
+<section class="section">
+  <div class="container">
+    <div class="formations-page-grid">
+      {% for f in formations %}
+      <div class="card-formation-full">
+        <div class="card-formation-full__top">
+          <div class="card-formation-full__badges">
+            <span class="badge badge--rouge">{{ f.niveau }}</span>
+            <span class="badge badge--noir">{{ f.duree }}</span>
+            {% if f.tag == 'Innovation 2026' %}
+            <span class="badge badge--vert">{{ f.tag }}</span>
+            {% else %}
+            <span class="badge badge--noir">{{ f.tag }}</span>
+            {% endif %}
+          </div>
+          <h3>{{ f.titre }}</h3>
+          <p class="card-formation-full__accroche">{{ f.accroche }}</p>
+
+          <div class="card-formation-full__specs">
+            <div class="spec-item">
+              <div class="spec-item__label">Niveau</div>
+              <div class="spec-item__value">{{ f.niveau }} · {{ f.rncp }}</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-item__label">Durée</div>
+              <div class="spec-item__value">{{ f.duree }}</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-item__label">Spécialisations</div>
+              <div class="spec-item__value">{{ f.specialisations | join(', ') }}</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-item__label">Débouchés</div>
+              <div class="spec-item__value">{{ f.debouches[0] }}, {{ f.debouches[1] if f.debouches|length > 1 else '' }}</div>
+            </div>
+          </div>
+
+          <ul class="card-formation-full__points">
+            {% for pt in f.points_forts %}
+            <li>{{ pt }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="card-formation-full__footer">
+          <a href="{{ url_for('formation_detail', slug=f.slug) }}" class="btn btn--outline-rouge btn--sm">Détail de la formation</a>
+          <a href="{{ url_for('contact') }}?formation={{ f.slug }}" class="btn btn--primary btn--sm">Candidater</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if not formations %}
+    <div style="text-align:center;padding:64px 0;color:var(--gris-texte);">
+      <p>Aucune formation pour ce filtre.</p>
+      <a href="{{ url_for('formations') }}" class="btn btn--outline-rouge" style="margin-top:16px;">Voir toutes les formations</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- BLOC RNCP -->
+<section class="section section--gris">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+      <div>
+        <span class="section__eyebrow">Certifications</span>
+        <h2>Des diplômes reconnus par l'État</h2>
+        <p style="color:var(--gris-texte);margin:16px 0 24px;">Nos formations sont enregistrées au Répertoire National des Certifications Professionnelles (RNCP). Vos diplômes sont reconnus par les employeurs, ouvrent droit aux aides CPF, et vous permettent de poursuivre vos études en France comme à l'étranger.</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="width:8px;height:8px;border-radius:50%;background:var(--rouge);display:block;flex-shrink:0;"></span>Titres RNCP niveaux 6 et 7</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="width:8px;height:8px;border-radius:50%;background:var(--rouge);display:block;flex-shrink:0;"></span>Certification Qualiopi</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="width:8px;height:8px;border-radius:50%;background:var(--rouge);display:block;flex-shrink:0;"></span>Éligibles au CPF et aux financements OPCO</li>
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;"><span style="width:8px;height:8px;border-radius:50%;background:var(--rouge);display:block;flex-shrink:0;"></span>Membre CampusFrance — reconnu à l'international</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="background:white;padding:24px;border-left:4px solid var(--rouge);">
+          <strong style="display:block;margin-bottom:4px;font-size:1.05rem;">Bachelor — RNCP Niveau 6</strong>
+          <span style="font-size:0.875rem;color:var(--gris-texte);">Équivalent Licence. Accès possible au CPF selon éligibilité.</span>
+        </div>
+        <div style="background:white;padding:24px;border-left:4px solid var(--noir);">
+          <strong style="display:block;margin-bottom:4px;font-size:1.05rem;">Mastère — RNCP Niveau 7</strong>
+          <span style="font-size:0.875rem;color:var(--gris-texte);">Équivalent Master. Reconnu par les conventions collectives audiovisuelles.</span>
+        </div>
+        <div style="background:white;padding:24px;border-left:4px solid var(--rouge);">
+          <strong style="display:block;margin-bottom:4px;font-size:1.05rem;">VAE disponible</strong>
+          <span style="font-size:0.875rem;color:var(--gris-texte);">Validation des acquis de l'expérience — accès adultes en reconversion.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--rouge);padding:64px 0;text-align:center;">
+  <div class="container">
+    <h2 style="color:white;margin-bottom:12px;">Une question sur l'admission ?</h2>
+    <p style="color:rgba(255,255,255,0.8);margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto;">Notre équipe pédagogique répond à toutes vos questions — dossier, financement, logement, visa.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="{{ url_for('contact') }}" class="btn btn--outline btn--lg">Contacter l'école</a>
+      <a href="{{ url_for('contact') }}" class="btn btn--primary btn--lg" style="background:white;color:var(--rouge);border-color:white;">Candidater</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

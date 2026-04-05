@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block title %}CLCF — École de cinéma depuis 1963 · Paris{% endblock %}
+{% block meta_desc %}Formez-vous aux métiers du cinéma à Paris. 15+ films en 3 ans, 100% profs professionnels actifs, campus 4200m². Bachelors et Mastères certifiés RNCP.{% endblock %}
+
+{% block content %}
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__eyebrow">École de cinéma · Paris · Depuis 1963</div>
+      <h1>Vous ne venez pas<br>apprendre le cinéma.<br><span>Vous venez le faire.</span></h1>
+      <p class="hero__quote">
+        "Au CLCF, vous passez 3 ans à tourner, monter, écrire, diriger — entouré de professionnels qui font encore du cinéma aujourd'hui."
+      </p>
+      <div class="hero__actions">
+        <a href="{{ url_for('contact') }}" class="btn btn--primary btn--lg">Candidater maintenant</a>
+        <a href="{{ url_for('formations') }}" class="btn btn--outline btn--lg">Découvrir les formations</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scroll">Défiler</div>
+</section>
+
+<!-- ===================== NUMBERS BAR ===================== -->
+<div class="numbers">
+  <div class="container">
+    <div class="numbers__grid">
+      <div class="numbers__item">
+        <span class="numbers__value">1963</span>
+        <span class="numbers__label">Année de fondation</span>
+      </div>
+      <div class="numbers__item">
+        <span class="numbers__value">+15</span>
+        <span class="numbers__label">Films réalisés en 3 ans</span>
+      </div>
+      <div class="numbers__item">
+        <span class="numbers__value">100%</span>
+        <span class="numbers__label">Profs professionnels actifs</span>
+      </div>
+      <div class="numbers__item">
+        <span class="numbers__value">+6 000</span>
+        <span class="numbers__label">Anciens diplômés</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== UVP ===================== -->
+<section class="uvp">
+  <div class="container">
+    <blockquote>
+      "La seule façon d'apprendre le cinéma, <em>c'est de faire du cinéma.</em>"
+    </blockquote>
+    <p>4 200 m² de campus, 3 plateaux de tournage, 5 cabines de post-production — à Paris, depuis 60 ans.</p>
+  </div>
+</section>
+
+<!-- ===================== FORMATIONS ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow">Nos formations</span>
+      <h2>Choisissez votre spécialisation</h2>
+      <p>Du Bachelor 3 ans au Mastère Bac+5, toutes nos formations sont certifiées RNCP et dispensées par des professionnels en activité.</p>
+      <div class="filet-rouge"></div>
+    </div>
+    <div class="formations-grid">
+      {% for f in formations %}
+      <div class="card-formation card-formation--{{ f.couleur }}">
+        <div class="card-formation__header">
+          <div class="card-formation__tag">{{ f.tag }}</div>
+          <div class="card-formation__niveau">{{ f.niveau }} · {{ f.duree }}</div>
+          <h3>{{ f.titre }}</h3>
+          <p class="card-formation__accroche">{{ f.accroche }}</p>
+        </div>
+        <ul class="card-formation__points">
+          {% for pt in f.points_forts %}
+          <li>{{ pt }}</li>
+          {% endfor %}
+        </ul>
+        <div class="card-formation__footer">
+          <div class="card-formation__meta">
+            Certification<span>{{ f.rncp }}</span>
+          </div>
+          <a href="{{ url_for('formation_detail', slug=f.slug) }}" class="btn btn--outline-rouge btn--sm">En savoir plus</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="{{ url_for('formations') }}" class="btn btn--outline-rouge">Voir toutes les formations</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== POURQUOI CLCF ===================== -->
+<section class="section section--gris">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow">Pourquoi CLCF</span>
+      <h2>Ce qui nous distingue vraiment</h2>
+      <div class="filet-rouge"></div>
+    </div>
+    <div class="pilliers-grid">
+      <div class="pillier">
+        <span class="pillier__number">01</span>
+        <div class="pillier__icon"></div>
+        <h3>Le terrain dès le premier jour</h3>
+        <p>Dès votre première semaine, vous tournez. Pas de théorie sans pratique — le plateau est votre salle de classe. Vous réaliserez plus de 15 films en 3 ans, couvrant tous les formats : documentaire, court-métrage, série, web-série.</p>
+      </div>
+      <div class="pillier">
+        <span class="pillier__number">02</span>
+        <div class="pillier__icon"></div>
+        <h3>100% de professionnels actifs</h3>
+        <p>Chaque formateur est un professionnel qui tourne, monte, produit ou écrit aujourd'hui. Pas d'académisme — leurs cours sont nourris par les tournages de la semaine dernière. Vous apprenez le cinéma qui se fait, pas celui qui s'est fait.</p>
+      </div>
+      <div class="pillier">
+        <span class="pillier__number">03</span>
+        <div class="pillier__icon"></div>
+        <h3>La seule école à former les Scriptes</h3>
+        <p>CLCF est la seule école privée parisienne proposant la spécialisation Scripte — métier rare et très recherché dans l'industrie. Une exclusivité qui illustre notre engagement à former sur les vrais besoins du secteur.</p>
+      </div>
+      <div class="pillier">
+        <span class="pillier__number">04</span>
+        <div class="pillier__icon"></div>
+        <h3>Paris + réseau Galileo mondial</h3>
+        <p>Être formé à Paris, c'est être au cœur du cinéma européen. Membre du groupe Galileo Global Education — 47 écoles dans 7 pays — vous bénéficiez d'un réseau international et de synergies uniques avec le Cours Florent et CIFACOM.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ALUMNI ===================== -->
+<section class="section section--noir">
+  <div class="container">
+    <div class="section__header">
+      <span class="section__eyebrow">Nos anciens</span>
+      <h2>6 000 professionnels dans l'industrie</h2>
+      <p>De Cannes aux séries Canal+, nos diplômés font le cinéma français d'aujourd'hui.</p>
+      <div class="filet-rouge"></div>
+    </div>
+    <div class="alumni-grid">
+      {% for a in alumni %}
+      <div class="card-alumni">
+        <div class="card-alumni__role">{{ a.role }}</div>
+        <div class="card-alumni__nom">{{ a.nom }}</div>
+        <div class="card-alumni__promo">{{ a.promo }}</div>
+        <div class="card-alumni__projet">{{ a.projet }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MASTERCLASS IA ===================== -->
+<section class="section section--rouge">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+      <div>
+        <span class="section__eyebrow">Nouveau · 2026</span>
+        <h2 style="color:white;margin-bottom:16px;">Mastère Direction Artistique & Réalisation IA</h2>
+        <p style="color:rgba(255,255,255,0.8);font-size:1.05rem;margin-bottom:24px;">Le premier mastère en France formant à la création cinématographique par intelligence artificielle. Lauréat du <strong>Prix de l'Innovation Eduniversal 2026</strong>.</p>
+        <a href="{{ url_for('formation_detail', slug='mastere-ia-realisation') }}" class="btn btn--outline btn--lg">Découvrir le Mastère IA</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="background:rgba(255,255,255,0.1);padding:20px 24px;border-radius:2px;border-left:3px solid rgba(255,255,255,0.4);">
+          <strong style="display:block;margin-bottom:4px;">Prix de l'Innovation Eduniversal 2026</strong>
+          <span style="font-size:0.875rem;color:rgba(255,255,255,0.7);">Formation distinguée parmi 800 écoles européennes</span>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);padding:20px 24px;border-radius:2px;border-left:3px solid rgba(255,255,255,0.4);">
+          <strong style="display:block;margin-bottom:4px;">Formation unique en France</strong>
+          <span style="font-size:0.875rem;color:rgba(255,255,255,0.7);">IA générative + réalisation cinématographique</span>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);padding:20px 24px;border-radius:2px;border-left:3px solid rgba(255,255,255,0.4);">
+          <strong style="display:block;margin-bottom:4px;">Bac+5 · RNCP Niveau 7</strong>
+          <span style="font-size:0.875rem;color:rgba(255,255,255,0.7);">Titre certifié reconnu par l'État</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ÉVÉNEMENTS ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="section__header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+      <div>
+        <span class="section__eyebrow">Agenda</span>
+        <h2>Venez nous rencontrer</h2>
+        <div class="filet-rouge"></div>
+      </div>
+      <a href="{{ url_for('contact') }}" class="btn btn--outline-rouge">Toutes les dates</a>
+    </div>
+    <div class="evenements-list">
+      {% for e in evenements %}
+      <div class="card-evenement{% if e.urgence %} card-evenement--urgence{% endif %}">
+        <div class="card-evenement__date">
+          <span class="card-evenement__date-valeur">{{ e.date }}</span>
+          <div class="card-evenement__date-heure">{{ e.heure }}</div>
+        </div>
+        <div class="card-evenement__divider"></div>
+        <div class="card-evenement__content">
+          <div class="card-evenement__titre">
+            {{ e.titre }}
+            {% if e.urgence %}<span class="card-evenement__urgence-badge">Places limitées</span>{% endif %}
+          </div>
+          <div class="card-evenement__desc">{{ e.description }}</div>
+        </div>
+        <a href="{{ url_for('contact') }}" class="btn btn--primary btn--sm" style="white-space:nowrap;">{{ e.cta }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARTENAIRES ===================== -->
+<section class="section section--gris">
+  <div class="container">
+    <div class="section__header" style="text-align:center;">
+      <span class="section__eyebrow">Partenaires & équipements</span>
+      <h2>L'industrie dans nos salles</h2>
+      <p style="margin:0 auto;">Nous formons avec les équipements utilisés sur les tournages professionnels, et en partenariat direct avec les acteurs de l'industrie.</p>
+    </div>
+    <div class="partenaires-list" style="justify-content:center;">
+      {% for p in partenaires %}
+      <div class="partenaire-badge">{{ p }}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA FINAL ===================== -->
+<section style="background:var(--noir);padding:80px 0;text-align:center;">
+  <div class="container">
+    <p style="color:rgba(255,255,255,0.5);font-size:0.85rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;">Prochaine rentrée · Septembre 2026</p>
+    <h2 style="color:white;font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:16px;">Prêt à faire du cinéma ?</h2>
+    <p style="color:rgba(255,255,255,0.6);max-width:500px;margin:0 auto 36px;">Déposez votre dossier de candidature ou rencontrez-nous lors de nos prochaines portes ouvertes.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="{{ url_for('contact') }}" class="btn btn--primary btn--lg">Candidater</a>
+      <a href="{{ url_for('formations') }}" class="btn btn--outline btn--lg">Voir les formations</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

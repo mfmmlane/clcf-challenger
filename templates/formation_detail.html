@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}{{ f.titre }} — CLCF Paris{% endblock %}
+{% block meta_desc %}{{ f.accroche }} {{ f.niveau }}, {{ f.duree }}. {{ f.rncp }}. À Paris, dispensé par des professionnels actifs.{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+      <span class="badge badge--rouge" style="font-size:0.75rem;padding:5px 12px;">{{ f.niveau }}</span>
+      <span class="badge" style="background:rgba(255,255,255,0.15);color:white;font-size:0.75rem;padding:5px 12px;">{{ f.duree }}</span>
+      <span class="badge" style="background:rgba(255,255,255,0.15);color:white;font-size:0.75rem;padding:5px 12px;">{{ f.rncp }}</span>
+    </div>
+    <h1>{{ f.titre }}</h1>
+    <p>{{ f.accroche }}</p>
+    <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="{{ url_for('contact') }}?formation={{ f.slug }}" class="btn btn--primary btn--lg">Candidater</a>
+      <a href="{{ url_for('formations') }}" class="btn btn--outline">← Toutes les formations</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:64px;align-items:start;">
+
+      <!-- CONTENU PRINCIPAL -->
+      <div>
+        <h2 style="margin-bottom:20px;">La formation</h2>
+        <p style="font-size:1.05rem;line-height:1.75;color:var(--gris-texte);margin-bottom:40px;">{{ f.description }}</p>
+
+        <h3 style="margin-bottom:16px;">Spécialisations</h3>
+        <ul style="list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;">
+          {% for s in f.specialisations %}
+          <li style="background:var(--gris-clair);padding:8px 16px;font-size:0.875rem;font-weight:700;border-radius:2px;">{{ s }}</li>
+          {% endfor %}
+        </ul>
+
+        <h3 style="margin-bottom:16px;">Équipements</h3>
+        <ul style="list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:40px;">
+          {% for eq in f.equipements %}
+          <li style="display:flex;align-items:center;gap:10px;font-size:0.9rem;padding:10px 0;border-bottom:1px solid var(--gris-clair);">
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--rouge);flex-shrink:0;display:block;"></span>
+            {{ eq }}
+          </li>
+          {% endfor %}
+        </ul>
+
+        <h3 style="margin-bottom:16px;">Débouchés</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+          {% for d in f.debouches %}
+          <li style="display:flex;align-items:center;gap:12px;font-size:0.95rem;padding:12px 16px;background:var(--gris-clair);">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--rouge);flex-shrink:0;display:block;"></span>
+            {{ d }}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div style="position:sticky;top:100px;">
+        <div style="background:var(--gris-clair);padding:32px;margin-bottom:20px;">
+          <h3 style="margin-bottom:20px;font-size:1.1rem;">Points forts</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+            {% for pt in f.points_forts %}
+            <li style="display:flex;align-items:flex-start;gap:10px;font-size:0.9rem;line-height:1.4;">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--rouge);flex-shrink:0;margin-top:5px;display:block;"></span>
+              {{ pt }}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div style="background:var(--rouge);padding:32px;color:white;">
+          <h3 style="color:white;margin-bottom:8px;font-size:1.1rem;">Candidater à cette formation</h3>
+          <p style="color:rgba(255,255,255,0.8);font-size:0.875rem;margin-bottom:20px;">Déposez votre dossier ou prenez RDV avec notre équipe pédagogique.</p>
+          <a href="{{ url_for('contact') }}?formation={{ f.slug }}" class="btn btn--outline" style="width:100%;text-align:center;display:block;">Je candidate</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

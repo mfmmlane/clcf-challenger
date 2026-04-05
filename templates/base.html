@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{% block meta_desc %}CLCF — Conservatoire du Cinéma et de la Fiction. École de cinéma depuis 1963. Formez-vous aux métiers du cinéma à Paris.{% endblock %}">
+  <title>{% block title %}CLCF — Conservatoire du Cinéma et de la Fiction{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23C0001A'/><text y='72' x='8' font-size='52' font-family='Arial' font-weight='bold' fill='white'>CL</text></svg>">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="{{ url_for('index') }}" class="nav__logo">
+        <span class="nav__logo-sigle">CLCF</span>
+        <span class="nav__logo-nom">Conservatoire du Cinéma et de la Fiction</span>
+      </a>
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="{{ url_for('index') }}">Accueil</a></li>
+        <li><a href="{{ url_for('formations') }}">Formations</a></li>
+        <li><a href="#">L'École</a></li>
+        <li><a href="#">Admission</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+      <a href="{{ url_for('contact') }}" class="btn btn--primary btn--sm nav__cta">Candidater</a>
+      <button class="nav__burger" id="navBurger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- CONTENU -->
+  {% block content %}{% endblock %}
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo-sigle">CLCF</div>
+          <div class="footer__logo-nom">Conservatoire du Cinéma et de la Fiction</div>
+          <p class="footer__desc">École de cinéma depuis 1963. Formez les concepteurs de la fiction de demain, à Paris.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-btn" aria-label="Instagram">In</a>
+            <a href="#" class="footer__social-btn" aria-label="YouTube">Yt</a>
+            <a href="#" class="footer__social-btn" aria-label="LinkedIn">Li</a>
+            <a href="#" class="footer__social-btn" aria-label="TikTok">Tk</a>
+          </div>
+        </div>
+        <div>
+          <h4>Formations</h4>
+          <ul class="footer__links">
+            <li><a href="{{ url_for('formations') }}?niveau=Bac%2B3">Bachelor 3 ans</a></li>
+            <li><a href="{{ url_for('formations') }}?niveau=Bac%2B5">Mastères</a></li>
+            <li><a href="#">Mastère IA 2026</a></li>
+            <li><a href="#">VAE & Formation continue</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>L'École</h4>
+          <ul class="footer__links">
+            <li><a href="#">Notre histoire</a></li>
+            <li><a href="#">Campus Paris 19e</a></li>
+            <li><a href="#">Équipements</a></li>
+            <li><a href="#">Partenaires</a></li>
+            <li><a href="#">Alumni</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer__links">
+            <li><a href="{{ url_for('contact') }}">Prendre contact</a></li>
+            <li><a href="#">Portes ouvertes</a></li>
+            <li><a href="#">Admissions</a></li>
+          </ul>
+          <p style="margin-top:16px;font-size:0.8rem;color:rgba(255,255,255,0.4);">
+            20 rue de Bellevue<br>75019 Paris<br><br>
+            01 59 13 32 86
+          </p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 CLCF — Conservatoire du Cinéma et de la Fiction. Membre du groupe Galileo Global Education.</span>
+        <div class="footer__bottom-links">
+          <a href="#">Mentions légales</a>
+          <a href="#">Politique de confidentialité</a>
+          <a href="#">Accessibilité</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
